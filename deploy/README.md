@@ -16,7 +16,8 @@ images.
 - `cars/` — per-car config overlays (identity + params + map). See
   [`cars/README.md`](cars/README.md).
 - `releases/manifest.csv` — git SHA -> image sha256 -> car, for traceability.
-- `scripts/` — `build_image.sh`, `snapshot.sh`, `load_to_jetson.sh`.
+- `scripts/` — `build_image.sh`, `snapshot.sh`, `load_to_jetson.sh`, plus
+  `save_dev_images.sh` / `load_dev_images.sh` (share seed images as a tarball).
 - `snapshots/` — built image artifacts (gitignored).
 
 ## Release flow
@@ -35,7 +36,8 @@ flowchart LR
 1. Build the generic image from `develop` (tagged by git SHA).
 2. Snapshot it to a portable artifact and record it in `releases/manifest.csv`.
 3. Load it onto the Jetson and run with the per-car overlay mounted at `/config`
-   and the RL policy at `/policies`.
+   and the RL policy at `/policies`. Image CMD is `race.launch.py` (default
+   `stack:=algo`); pass `stack:=rl` for the policy.
 
 A release is a git tag on `develop` (e.g. `racing-v<ver>`) whose exact image is
 snapshotted. See [`../docs/deployment.md`](../docs/deployment.md).
