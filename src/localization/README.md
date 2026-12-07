@@ -11,5 +11,10 @@ map via a particle filter with GPU-accelerated ray casting.
 - `f1tenth_localization/` — launch files, PF/relocalize configs, and the
   `pf_relocalize` joystick helper node.
 
-Per-car map and centerline artifacts live in `deploy/cars/<car>/maps/` and are
-mounted at `/config/maps` at runtime.
+Started from `race.launch.py` (`enable_localization:=true`). Per-car map and
+centerline artifacts live in `deploy/cars/<car>/maps/` and are mounted at
+`/config/maps` at runtime.
+
+On Jetson, build `range_libc` with CUDA (`RANGE_LIBC_WITH_CUDA=ON`). The runtime
+image ships L4T `libcudart`; `--runtime=nvidia` is only for **libcuda**. See
+[`docs/deployment.md`](../../docs/deployment.md).
