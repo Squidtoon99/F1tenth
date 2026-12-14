@@ -19,6 +19,12 @@ to turn a recorded SLAM map or a reference raceline into the race assets
 ## Usage
 ```bash
 pip install -r requirements.txt
-python build_centerline_from_map.py --help
+python slam_map_to_race.py --map-yaml /tmp/f1tenth_map.yaml \
+  --out-dir /tmp/mapped --track-name my_track --write-raceline
 pytest        # runs the offline geometry tests
 ```
+
+Copy `*_centerline.csv` / `*_raceline.csv` plus the occupancy grid into
+`deploy/cars/<car>/maps/` as `centerline.csv`, `raceline.csv`, `map.yaml`,
+`map.pgm`.
+
