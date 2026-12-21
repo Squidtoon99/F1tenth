@@ -41,14 +41,17 @@ cat <<EOF
     -v /dev:/dev \\
     -v /opt/f1tenth/config:/config:ro \\
     -v /opt/f1tenth/policies:/policies:ro \\
-    ${IMAGE}:develop
+    ${IMAGE}:develop \\
+    ros2 launch f1tenth_bringup race.launch.py stack:=rl
 
-  CUDA range_libc images ship L4T libcudart; see docs/deployment.md for verify/import.
-  GPU kernel execution needs the nvidia runtime (libcuda from the host):
+  Image CMD is race.launch.py (default stack:=algo). Extra docker run args
+  replace CMD, so restate the launch. CUDA range_libc images ship L4T
+  libcudart; see docs/deployment.md. GPU kernels need nvidia runtime (libcuda):
 
   docker run --rm -it --runtime=nvidia --net=host --privileged \\
     -v /dev:/dev \\
     -v /opt/f1tenth/config:/config:ro \\
     -v /opt/f1tenth/policies:/policies:ro \\
-    ${IMAGE}:develop
+    ${IMAGE}:develop \\
+    ros2 launch f1tenth_bringup race.launch.py stack:=rl
 EOF
