@@ -1,12 +1,12 @@
 # F1TENTH Racing Stack
 
 A monorepo for a 1/10th-scale autonomous racing stack. It hosts two racing
-approaches that share common perception, mapping, and localization modules:
+approaches that share mapping and localization:
 
 - **Reinforcement-learning racing** — an end-to-end policy trained in simulation
   (see [`training/`](training/)) and run on the car by a lightweight inference
   node (see [`src/racing_rl/`](src/racing_rl/)).
-- **Algorithmic racing** — a classical pipeline (raceline optimization +
+- **Algorithmic racing** — a classical pipeline (raceline CSV +
   pure-pursuit tracking) in [`src/racing_algo/`](src/racing_algo/).
 
 Everything targets **ROS 2 Humble** and is developed primarily inside Docker.
@@ -49,7 +49,9 @@ Teammates on amd64 can skip building by pulling the prebuilt seed images
 ./tools/build.sh -t racing_algo   # or just one module group
 ```
 
-To bring up the simulator + a racing stack, see [`docs/development.md`](docs/development.md).
+To train a policy see [`training/README.md`](training/README.md). To bring up the
+gym + racing stack, see [`docs/development.md`](docs/development.md) and
+[`sim/README.md`](sim/README.md).
 
 ## Branching
 
